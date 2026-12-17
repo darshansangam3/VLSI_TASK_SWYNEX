@@ -61,27 +61,11 @@ Keep the original assignment input files unchanged. Store working copies and gen
 - EDA Playground – online environment for compiling and simulating the Verilog RTL and testbench
 - Spreadsheet editor – for preparing the truth table and validation records
 
-## 6. Simulating on EDA Playground
+## 6. Simulation Environment
 
-1. Open [EDA Playground](https://www.edaplayground.com/).
-2. Select **Verilog** as the language.
-3. Paste the contents of `controller.v` into the **Design** pane.
-4. Paste the contents of `controller_tb.v` into the **Testbench** pane.
-5. Select an available Verilog simulator from the simulator list.
-6. Enable any required run or console options shown by the site.
-7. Click **Run** and inspect the transcript/output pane.
+**HDL:** Verilog
 
-The normal-operation testbench iterates through all 16 combinations of the four 1-bit inputs. It prints a PASS or FAIL result for each combination.
-
-For the implemented logic, the only combination expected to produce `expected_output = 1` is:
-
-```text
-reset=0, enable=1, input_a=1, input_b=1
-```
-
-All other binary combinations are expected to produce `0`.
-
-Save a screenshot or copy the transcript showing the complete run as evidence. The exact simulator options available on EDA Playground may vary.
+RTL simulation was performed using an available licensed HDL simulation environment. The simulator's private installation details and licence information are not disclosed.
 
 ## 7. Validation Summary
 
@@ -107,7 +91,7 @@ This test demonstrates Verilog four-state unknown-value propagation. It does not
 
 - Stimulus presented in the testbench: `input_a=2'b10`
 - Intended input constraint: `input_a` must be `0` or `1`
-- Observed testbench result: the testbench-side check detects the value as invalid
+- Observed testbench result: The testbench-side check detects the value as invalid.
 - Result: PASS for testbench constraint detection
 
 **Limitation:** The RTL port `input_a` is 1 bit wide. Connecting a 2-bit testbench value to it causes a port-width mismatch and truncation. Therefore, this test demonstrates that the testbench detects the invalid stimulus; it does not demonstrate that the controller RTL rejects the invalid value. Do not describe this as a successful DUT rejection.
@@ -124,12 +108,14 @@ This test demonstrates Verilog four-state unknown-value propagation. It does not
 
 To reproduce the simulation:
 
-1. Open EDA Playground.
-2. Paste the RTL and testbench into their respective panes.
-3. Select Verilog and an available simulator.
-4. Run the testbench.
-5. Confirm that all 16 binary combinations print PASS for the normal-operation test.
-6. Save the complete transcript or screenshots as simulation evidence.
-7. Keep the truth table and validation CSV with the project.
+1. Compile `controller.v` with the corresponding testbench.
+2. Run the normal-operation testbench.
+3. Confirm that all 16 binary input combinations produce the expected results.
+4. Run the separate testbenches for unknown-input and invalid-input validation.
+5. Compare the observed results with the expected results documented in Section 7.
+6. Refer to the `Simulation_Evidence` folder for simulation screenshots.
+7. Refer to `controller_truth_table.xlsx` and `validation-results.csv` for the truth table and validation records.
+
+The RTL source files and testbenches are included in this repository to support reproducibility.
 
 Only use files and simulation evidence that you are authorized to share. Do not include private institute/company server paths, credentials, or internal environment details in the external submission.
