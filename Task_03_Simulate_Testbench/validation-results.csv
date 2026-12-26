@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,All 16 binary input combinations,Only 0111 produces 1; others produce 0,Matches all 16 expected outputs,PASS,"Simulation transcript: All 16 input combinations checked; Total PASS = 16, Total FAIL = 0."
+T02,Unknown input (input_b=1'bx),1'bx,1'bx,PASS,T02: Missing or empty input (input_b=1'bx)
+T03,Width violation (input_a=2'b10),Invalid input detected by testbench,Invalid input detected; DUT receives truncated value 0,PASS,T03: PASS - Invalid input_a value detected: 10
